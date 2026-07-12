@@ -1,10 +1,12 @@
 from pathlib import Path
 
-nom_du_fichier = input("Quel est le nom du fichier ?")
+file_name = input("Quel est le nom du fichier ?")
 
-fichier = Path(nom_du_fichier)
+file_path = Path(file_name)
 
-if fichier.exists():
-    print("Le fichier existe.")
+if file_path.exists():
+    with open(file_name) as file:
+        for line in file:
+            print(line)
 else:
     print("Le fichier est introuvable.")
